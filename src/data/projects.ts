@@ -303,7 +303,7 @@ export const projects: Project[] = [
       }
     ],
     "liveUrl": "",
-    "githubUrl": "https://github.com/alizafarsec1",
+    "githubUrl": "https://github.com/alizafarsec1/etl-with-python",
     "date": "2026",
     "meta": "Automated Pipeline · Python · Pandas · SQLite",
     "paragraphs": [
