@@ -1,0 +1,351 @@
+/**
+ * Projects — the only place case studies are defined.
+ *
+ * To add a project later, copy one object in the `projects` array and change
+ * its `id` (that id is the URL: /projects/<id>). Point `image` and each
+ * gallery `src` at a file in `public/` (for example `/img/my-shot.png`).
+ * Do not hardcode project cards in JSX. The site reads this array.
+ *
+ * Required fields for a new entry:
+ *   id, title, category, description, techStack, image,
+ *   metrics, liveUrl, githubUrl, date
+ * Case-study pages also read meta, paragraphs, flow, gallery, highlights,
+ * sqlLabel and sql. Leave liveUrl as "" when there is no public demo.
+ */
+
+export type ProjectMetric = {
+  label: string;
+  value: string;
+};
+
+export type ProjectShot = {
+  src: string;
+  caption: string;
+  note: string;
+};
+
+export type Project = {
+  /** URL slug. Must be unique. */
+  id: string;
+  title: string;
+  /** Short shelf label, e.g. "data warehouse". */
+  category: string;
+  description: string;
+  techStack: string[];
+  /** Cover image. Path under public/, e.g. "/img/layers.jpg". */
+  image: string;
+  metrics: ProjectMetric[];
+  /** Public demo. Empty string hides the button. */
+  liveUrl: string;
+  githubUrl: string;
+  /** Display date, e.g. "2026" or "Dec 2026". */
+  date: string;
+  meta: string;
+  paragraphs: string[];
+  flow: string[];
+  gallery: ProjectShot[];
+  highlights: string[];
+  sqlLabel: string;
+  sql: string;
+};
+
+export const projects: Project[] = [
+  {
+    "id": "sql-data-warehouse",
+    "title": "Modern SQL Data Warehouse",
+    "category": "data warehouse",
+    "description": "A three-layer data warehouse consolidating raw CRM and ERP CSV files into a clean, business-ready star schema for analytical reporting.",
+    "techStack": [
+      "SQL Server",
+      "T-SQL",
+      "ETL Pipelines",
+      "Medallion Architecture",
+      "Star Schema",
+      "Data Modeling",
+      "Data Quality",
+      "Draw.io"
+    ],
+    "image": "/img/layers.jpg",
+    "metrics": [
+      {
+        "label": "Architecture",
+        "value": "Bronze · Silver · Gold"
+      },
+      {
+        "label": "Sources",
+        "value": "6 CRM & ERP files"
+      },
+      {
+        "label": "Model",
+        "value": "Star schema"
+      }
+    ],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/alizafarsec1/sql-data-warehouse-project",
+    "date": "2026",
+    "meta": "End-to-End ETL · SQL Server · Medallion Architecture",
+    "paragraphs": [
+      "This project demonstrates an end-to-end data warehousing and analytics solution built in SQL Server. It solves the real-world challenge of taking scattered, raw CSV files from two separate systems—CRM and ERP—and consolidating them into a single, reliable source of truth for business intelligence.",
+      "I structured the warehouse using the Medallion Architecture across three distinct layers: Bronze, Silver, and Gold. The goal is a modular, transparent pipeline where raw data is preserved as-is before undergoing rigorous transformation.",
+      "In the Bronze layer, six source CSV files from CRM and ERP systems are ingested directly into SQL Server tables using stored procedures. The Silver layer then handles data cleansing, standardization, normalization, and schema alignment to fix formatting and quality issues.",
+      "For the Gold layer, I modeled the business-ready data into a clean star schema consisting of dimension and fact views (dim_customers, dim_products, and fact_sales). This dimensional structure simplifies complex joins and optimizes performance for analytical queries.",
+      "Data reliability is enforced through dedicated validation scripts in the tests folder, checking for primary key uniqueness, unwanted spaces, and data consistency between the Silver and Gold layers. The pipeline focuses on the latest dataset snapshot rather than historical tracking.",
+      "Finally, SQL-based analytics queries sit on top of the Gold layer to uncover actionable insights into customer behavior, product performance, and overall sales trends."
+    ],
+    "flow": [
+      "CRM & ERP CSVs",
+      "Bronze (Raw)",
+      "Silver (Clean)",
+      "DQ Checks",
+      "Gold (Star Schema)",
+      "SQL Analytics"
+    ],
+    "gallery": [
+      {
+        "src": "/img/layers.jpg",
+        "caption": "Medallion Data Architecture (Bronze, Silver, Gold)",
+        "note": "Export your Draw.io high-level architecture diagram from 02_docs/ as an SVG or PNG and place it here."
+      },
+      {
+        "src": "/img/star_schema.jpeg",
+        "caption": "Gold Layer Star Schema (dim_customers, dim_products, fact_sales)",
+        "note": "Export your Star Schema diagram from 02_docs/ to show how CRM and ERP tables join."
+      },
+      {
+        "src": "/img/data_flow.jpeg",
+        "caption": "SSMS ETL Execution & Data Quality Checks",
+        "note": "Take a screenshot of SSMS showing your stored procedures running cleanly with execution times."
+      }
+    ],
+    "highlights": [
+      "Architecture: Medallion (Bronze, Silver, Gold layers)",
+      "Sources: 6 raw CSV files integrated from CRM and ERP",
+      "Model: Star Schema (dim_customers, dim_products, fact_sales)",
+      "Automation: Modular T-SQL Stored Procedures for ETL",
+      "Quality: Automated SQL validation checks in 04_tests/"
+    ],
+    "sqlLabel": "T-SQL · Gold Layer Analytical Query",
+    "sql": "-- Business Intelligence query on the Gold layer Star Schema\nSELECT\n    p.category,\n    c.country,\n    COUNT(DISTINCT f.order_number) AS total_orders,\n    SUM(f.quantity) AS total_units_sold,\n    SUM(f.sales_amount) AS total_revenue\nFROM gold.fact_sales AS f\nLEFT JOIN gold.dim_products AS p\n    ON f.product_key = p.product_key\nLEFT JOIN gold.dim_customers AS c\n    ON f.customer_key = c.customer_key\nGROUP BY\n    p.category,\n    c.country\nORDER BY\n    total_revenue DESC;"
+  },
+  {
+    "id": "peopleops-data-warehouse-pipeline",
+    "title": "PeopleOps Data Engineering Pipeline & Analytics Warehouse",
+    "category": "data engineering",
+    "description": "An automated 6-stage HR and attendance data pipeline featuring SCD Type 2 tracking, financial leakage auditing, and robust data quality assertions.",
+    "techStack": [
+      "Python",
+      "Pandas",
+      "T-SQL",
+      "SQL Server",
+      "Star Schema",
+      "SCD Type 2",
+      "ETL Architecture",
+      "Data Quality"
+    ],
+    "image": "/img/hackatone1.png",
+    "metrics": [
+      {
+        "label": "Records referenced",
+        "value": "182k+"
+      },
+      {
+        "label": "Pipeline stages",
+        "value": "6"
+      },
+      {
+        "label": "History",
+        "value": "SCD Type 2"
+      }
+    ],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/alizafarsec1/smit_hackathons",
+    "date": "2026",
+    "meta": "End-to-End Case Study · Python · T-SQL · Star Schema · 182k+ Records",
+    "paragraphs": [
+      "PeopleOps is an advanced data engineering case study designed to ingest messy, multi-source human resources and biometric attendance logs, transforming them into a production-ready analytical data warehouse.",
+      "The architecture flows through six explicit stages managed by Python and Microsoft SQL Server: raw extraction with programmatic row hashing for idempotency, staging cleanup, attendance rules engine, star schema dimensional modeling, executive CFO analytics, and automated data quality assertions.",
+      "By maintaining Slowly Changing Dimension (SCD) Type 2 tracking for employee histories and isolating rejected corrupt punches into dedicated audit logs, the pipeline ensures historical accuracy and data integrity across more than 182,000 processed records."
+    ],
+    "flow": [
+      "Raw Ingestion",
+      "Transform & Clean",
+      "Attendance Rules",
+      "Star Schema & SCD2",
+      "CFO Analytics",
+      "Data Quality Checks"
+    ],
+    "gallery": [
+      {
+        "src": "/img/hackatone1.png",
+        "caption": "Six-Stage Modular Script Workflow",
+        "note": "Step-by-step execution path from raw ingestion scripts to automated data quality checks."
+      },
+      {
+        "src": "/img/hackatanone2.png",
+        "caption": "Complete Architecture, Star Schema & Achievements Overview",
+        "note": "Comprehensive visual breakdown showing data sources, 6 ETL stages, dimensional model, key achievements, and tech stack."
+      }
+    ],
+    "highlights": [
+      "Processed 182,000+ daily attendance records seamlessly",
+      "100% idempotent loading using programmatic row hashing (_row_hash)",
+      "SCD Type 2 history tracking for employee department and attribute changes",
+      "Automated Financial Leakage Audits detecting post-separation payouts",
+      "Rigorous automated Data Quality assertions across all warehouse layers"
+    ],
+    "sqlLabel": "T-SQL · CFO Financial Leakage Audit Query",
+    "sql": "-- Detect salary payments made after an employee's resignation date\nWITH SeparatedEmployees AS (\n    SELECT \n        employee_id,\n        resignation_date\n    FROM warehouse.dim_employee\n    WHERE resignation_date IS NOT NULL \n      AND is_current = 1\n)\nSELECT \n    p.employee_id,\n    p.pay_date,\n    p.net_salary,\n    e.resignation_date\nFROM raw_payroll AS p\nINNER JOIN SeparatedEmployees AS e \n    ON p.employee_id = e.employee_id\nWHERE p.pay_date > e.resignation_date\nORDER BY p.pay_date DESC;"
+  },
+  {
+    "id": "python-analysis-projects",
+    "title": "Python Exploratory Data Analysis",
+    "category": "data analysis",
+    "description": "Three end-to-end exploratory data analysis projects uncovering trends across Netflix streaming catalogs, 10,000+ Google Play Store apps, and a decade of Scala GitHub commits.",
+    "techStack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter Notebook",
+      "EDA",
+      "Data Cleaning"
+    ],
+    "image": "/img/netflix-duration-plot.png",
+    "metrics": [
+      {
+        "label": "Studies",
+        "value": "3 notebooks"
+      },
+      {
+        "label": "Play Store apps",
+        "value": "10,000+"
+      },
+      {
+        "label": "Scala commits",
+        "value": "~30,000"
+      }
+    ],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/alizafarsec1/python-analysis-projects",
+    "date": "2026",
+    "meta": "Case Studies · Python · Pandas · Matplotlib",
+    "paragraphs": [
+      "This repository brings together three practical data analysis case studies built in Python. Each notebook tackles a real-world dataset from raw CSV ingestion and cleaning to statistical aggregation and visual storytelling.",
+      "In the Netflix and The Office study, I analyzed movie release histories and episode viewership records to test whether feature films are getting shorter over time and to identify which guest stars appeared in the highest-rated episodes.",
+      "For the Google Play Store market analysis, I processed over 10,000 Android app listings alongside user review sentiment data. By cleaning inconsistent size, install, and pricing strings, I compared category popularity, rating distributions, and monetization patterns.",
+      "The third project examines nearly 30,000 Git commits and pull requests spanning over ten years of the Scala programming language. Merging Git logs with GitHub metadata revealed core contributors, release cycles, and long-term maintenance trends.",
+      "Across all three workflows, the focus is on reproducible Jupyter Notebooks—handling missing values, standardizing messy text fields, grouping time-series records, and exporting clear Matplotlib and Seaborn charts that directly answer business and product questions."
+    ],
+    "flow": [
+      "Raw CSVs",
+      "Data Cleaning",
+      "Pandas Aggregation",
+      "Statistical Checks",
+      "Visualizations",
+      "Key Insights"
+    ],
+    "gallery": [
+      {
+        "src": "/img/netflix-duration-plot.png",
+        "caption": "Netflix Movie Durations by Release Year (Matplotlib)",
+        "note": "Scatter plot tracking movie length trends across decades and highlighting genre shifts."
+      },
+      {
+        "src": "/img/google-play-categories.png",
+        "caption": "Google Play Store App Ratings & Category Distribution",
+        "note": "Analysis of 10,000+ Android apps comparing category share, pricing, and user review sentiment."
+      },
+      {
+        "src": "/img/scala-commit-history.png",
+        "caption": "Scala Language 10-Year GitHub Commit Timeline",
+        "note": "Time-series breakdown of ~30,000 commits and top contributor activity over a decade."
+      }
+    ],
+    "highlights": [
+      "Scope: 3 complete EDA notebooks on real-world datasets",
+      "Netflix Study: Movie duration trends & guest star impact",
+      "Play Store Study: 10,000+ apps & user review sentiment",
+      "Scala History: ~30,000 Git commits analyzed over 10+ years",
+      "Stack: Python, Pandas, NumPy, Matplotlib & Seaborn"
+    ],
+    "sqlLabel": "Python · Pandas & Matplotlib Snippet",
+    "sql": "# Cleaning app price strings and analyzing category averages\nimport pandas as pd\n\napps['Price'] = apps['Price'].str.replace('$', '', regex=False).astype(float)\napps['Installs'] = apps['Installs'].str.replace('[+,]', '', regex=True).astype(int)\n\ncategory_summary = (\n    apps.groupby('Category')\n    .agg(total_apps=('App', 'count'), avg_rating=('Rating', 'mean'), total_installs=('Installs', 'sum'))\n    .sort_values(by='total_installs', ascending=False)\n)\nprint(category_summary.head(10))"
+  },
+  {
+    "id": "banks-etl-pipeline",
+    "title": "Global Banks ETL Pipeline",
+    "category": "etl pipeline",
+    "description": "An end-to-end Python pipeline that scrapes global bank valuations from the web, applies multi-currency conversions, loads dual CSV and SQLite targets, and records timestamped execution logs.",
+    "techStack": [
+      "Python",
+      "Pandas",
+      "BeautifulSoup",
+      "Requests",
+      "SQLite",
+      "Web Scraping",
+      "ETL",
+      "Logging"
+    ],
+    "image": "/img/pipeline.jpeg",
+    "metrics": [
+      {
+        "label": "Currencies",
+        "value": "USD · GBP · EUR · INR"
+      },
+      {
+        "label": "Targets",
+        "value": "CSV + SQLite"
+      },
+      {
+        "label": "Built with",
+        "value": "Python · Pandas"
+      }
+    ],
+    "liveUrl": "",
+    "githubUrl": "https://github.com/alizafarsec1",
+    "date": "2026",
+    "meta": "Automated Pipeline · Python · Pandas · SQLite",
+    "paragraphs": [
+      "This project implements a standalone ETL workflow in Python to collect, enrich, and store financial rankings for the world's largest banks. Instead of relying on static files, it pulls live HTML records directly from an archived web source.",
+      "During the extraction phase, Requests and BeautifulSoup fetch the target webpage and isolate the relevant HTML table, parsing it cleanly into a structured Pandas DataFrame.",
+      "In the transformation stage, the script reads local foreign exchange multipliers to compute market capitalization across three additional currencies—British Pounds, Euros, and Indian Rupees—rounded to two decimal places.",
+      "The loading step writes the enriched dataset to two separate destinations: a flat CSV file for quick sharing and a relational SQLite database table for structured querying.",
+      "Every stage writes timestamped status updates to a dedicated log file, resetting cleanly at the start of each run so execution health and step completion can be audited anytime."
+    ],
+    "flow": [
+      "Web Scrape",
+      "HTML Parse",
+      "FX Transform",
+      "CSV Export",
+      "SQLite Load",
+      "SQL & Logs"
+    ],
+    "gallery": [
+      {
+        "src": "/img/pipeline.jpeg",
+        "caption": "End-to-End Banks ETL Architecture",
+        "note": "Original workflow diagram from the repository mapping extraction, transformation, and dual loading."
+      },
+      {
+        "src": "/img/banks-etl-flow.png",
+        "caption": "Multi-Currency Transformation & Dual Storage Flow",
+        "note": "Visual breakdown showing USD conversion into GBP, EUR, and INR alongside CSV and SQLite outputs."
+      },
+      {
+        "src": "/img/banks-market-cap.png",
+        "caption": "Top Global Banks Multi-Currency Comparison",
+        "note": "Editorial chart comparing leading bank valuations across converted currency columns."
+      }
+    ],
+    "highlights": [
+      "Extraction: Automated HTML table scraping via Requests & BeautifulSoup",
+      "Transformation: Multi-currency conversion (USD to GBP, EUR, INR)",
+      "Storage: Dual output to CSV and relational SQLite database",
+      "Observability: Custom timestamped audit logging per pipeline stage",
+      "Verification: Automated SQL queries executed post-load via Pandas"
+    ],
+    "sqlLabel": "Python · Multi-Currency Transform & SQLite Load",
+    "sql": "def enrich_and_store(records_df, fx_rates, db_conn):\n    for currency, factor in fx_rates.items():\n        col = f'Value_{currency}'\n        records_df[col] = (records_df['Value_USD'] * factor).round(2)\n    records_df.to_sql('bank_rankings', db_conn, if_exists='replace', index=False)\n    return pd.read_sql('SELECT * FROM bank_rankings LIMIT 5', db_conn)"
+  }
+];
