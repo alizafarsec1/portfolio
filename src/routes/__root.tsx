@@ -1,4 +1,9 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Curtain } from "@/components/site/Curtain";
@@ -16,6 +21,12 @@ export const Route = createRootRoute({
           "Portfolio of Ali Zafar, Cloud Data Engineering trainee in Karachi. Snowflake, Python ETL, SQL warehousing and data quality.",
       },
       { name: "author", content: "Ali Zafar" },
+
+      {
+        name: "google-site-verification",
+        content: "wBDiKbPOwRE2xg9QCA_l9a_9MumTW6MVGBZCJQFuZ8Q",
+      },
+
       { name: "theme-color", content: "#0d0d0d" },
     ],
     links: [
@@ -24,7 +35,11 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
