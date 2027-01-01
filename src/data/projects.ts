@@ -51,6 +51,79 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "snowflake-aws-pipeline-loading",
+    title: "Snowflake & AWS Data Loading Pipeline",
+    category: "cloud data engineering",
+    description:
+      "An end-to-end cloud data ingestion pipeline loading CSV datasets from Amazon S3 into Snowflake—progressing from legacy key-based loading to IAM Role Storage Integration, real-time Snowpipe streaming, and Time Travel recovery.",
+    techStack: [
+      "Snowflake",
+      "SQL",
+      "Amazon S3",
+      "AWS IAM",
+      "Amazon SQS",
+      "Snowpipe",
+      "SnowSQL / Snow CLI",
+      "VS Code",
+    ],
+    image: "/images/snow_main.jpg",
+    metrics: [
+      {
+        label: "Pipeline",
+        value: "S3 → Integration → Snowpipe",
+      },
+      {
+        label: "Auth Model",
+        value: "Keyless IAM Role (ExternalId)",
+      },
+      {
+        label: "Status",
+        value: "GitHub-Ready (Sanitized)",
+      },
+    ],
+    liveUrl: "",
+    githubUrl: "https://github.com/alizafarsec1/snowflake_loading_data",
+    date: "2027",
+    meta: "Cloud Ingestion · Snowflake · AWS S3 & Snowpipe",
+    paragraphs: [
+      "This project demonstrates an end-to-end data loading and automation workflow between Amazon S3 and Snowflake. It progresses from basic manual bulk loading with access keys to production-grade keyless authentication using AWS IAM Roles, automated event-driven ingestion via Snowpipe, and table recovery through Time Travel.",
+      "The initial phase sets up the target database (TEST_DB), schema, CSV file format (TESLA_FORMAT), and table (TESLA_STOCKS), validating staged files with LIST and preview queries before running bulk COPY INTO operations with ON_ERROR = 'SKIP_FILE'.",
+      "To eliminate hardcoded AWS credentials, a keyless Storage Integration (S3_INTEGRATION) was configured alongside a custom IAM role and trust policy (trust-policy.txt) using Snowflake's IAM User ARN and External ID. Privileges were properly delegated from ACCOUNTADMIN to SYSADMIN following least-privilege RBAC practices.",
+      "For near real-time ingestion, a second integration and external stage (S3_TESLA_STAGE) power an auto-ingesting Snowpipe (S3_TESLA_PIPE) with AUTO_INGEST = TRUE. The SQS notification_channel retrieved via SHOW PIPES connects S3 ObjectCreated events directly to the pipe for automated loading.",
+      "Repository hygiene and security are enforced by replacing all AWS_KEY_ID, AWS_SECRET_KEY, account IDs, role ARNs, and bucket URLs with clean placeholders in tesla.sql, organizing assets into data/ and images/, and documenting the setup in README.md and AWS_Snowflake_Setup_Guide.pdf.",
+      "Time Travel capabilities were also validated by dropping and restoring the TESLA_STOCKS table with UNDROP TABLE, confirming zero-backup instant recovery.",
+    ],
+    flow: [
+      "Amazon S3 Bucket",
+      "Storage Integration (IAM)",
+      "External Stage",
+      "Snowpipe (AUTO_INGEST)",
+      "SQS Event Notification",
+      "TESLA_STOCKS Table",
+    ],
+    gallery: [
+      {
+        src: "/images/snow_main.jpg",
+        caption: "End-to-End Snowflake & AWS S3 Loading Architecture",
+        note: "Main workflow diagram covering external stages, IAM trust integration, and Snowpipe.",
+      },
+      {
+        src: "/images/snow_2.jpg",
+        caption: "Pipeline Execution & Snowpipe Auto-Ingest Flow",
+        note: "Supporting visual showing S3 event notifications feeding SQS and Snowpipe.",
+      },
+    ],
+    highlights: [
+      "Bulk Loading: Tested legacy key-based COPY INTO loading for TSLA.csv with ON_ERROR = 'SKIP_FILE'",
+      "Keyless Security: Replaced static keys with Storage Integration + AWS IAM trust policy (sts:ExternalId)",
+      "RBAC Setup: Delegated CREATE INTEGRATION, USAGE, and database privileges from ACCOUNTADMIN to SYSADMIN",
+      "Real-Time Snowpipe: Automated ingestion via S3_TESLA_PIPE (AUTO_INGEST = TRUE) and SQS notification_channel",
+      "Time Travel & Hygiene: Verified DROP/UNDROP recovery, sanitized placeholders, and modular data/ + images/ structure",
+    ],
+    sqlLabel: "SQL · Snowpipe Auto-Ingest & Time Travel",
+    sql: "-- Create event-driven Snowpipe for automatic ingestion\nCREATE OR REPLACE PIPE S3_TESLA_PIPE AUTO_INGEST = TRUE AS\nCOPY INTO TESLA_STOCKS FROM @S3_TESLA_STAGE;\n\n-- Retrieve SQS notification_channel for S3 Event Notifications\nSHOW PIPES;\n\n-- Validate Time Travel recovery\nDROP TABLE TESLA_STOCKS;\nUNDROP TABLE TESLA_STOCKS;\nSELECT * FROM TESLA_STOCKS LIMIT 10;",
+  },
+  {
     id: "fabric-realtime-telemetry-dp700",
     title: "Fabric Real-Time Telemetry Pipeline",
     category: "real-time data engineering",
@@ -82,8 +155,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "",
-    githubUrl:
-      "https://github.com/alizafarsec1/fabric-eventstream-dp700/tree/main",
+    githubUrl: "https://github.com/alizafarsec1/fabric-eventstream-dp700/tree/main",
     date: "2026",
     meta: "Real-Time Ingestion · Microsoft Fabric · KQL Analytics",
     paragraphs: [
@@ -183,8 +255,7 @@ export const projects: Project[] = [
       },
       {
         src: "/img/star_schema.jpeg",
-        caption:
-          "Gold Layer Star Schema (dim_customers, dim_products, fact_sales)",
+        caption: "Gold Layer Star Schema (dim_customers, dim_products, fact_sales)",
         note: "Export your Star Schema diagram from 02_docs/ to show how CRM and ERP tables join.",
       },
       {
@@ -392,14 +463,7 @@ export const projects: Project[] = [
       "The loading step writes the enriched dataset to two separate destinations: a flat CSV file for quick sharing and a relational SQLite database table for structured querying.",
       "Every stage writes timestamped status updates to a dedicated log file, resetting cleanly at the start of each run so execution health and step completion can be audited anytime.",
     ],
-    flow: [
-      "Web Scrape",
-      "HTML Parse",
-      "FX Transform",
-      "CSV Export",
-      "SQLite Load",
-      "SQL & Logs",
-    ],
+    flow: ["Web Scrape", "HTML Parse", "FX Transform", "CSV Export", "SQLite Load", "SQL & Logs"],
     gallery: [
       {
         src: "/img/pipeline.jpeg",
