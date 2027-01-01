@@ -66,7 +66,7 @@ export const projects: Project[] = [
       "SnowSQL / Snow CLI",
       "VS Code",
     ],
-    image: "/images/snow_main.jpg",
+    image: "/img/snow_main.jpg",
     metrics: [
       {
         label: "Pipeline",
@@ -103,12 +103,12 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/snow_main.jpg",
+        src: "/img/snow_main.jpg",
         caption: "End-to-End Snowflake & AWS S3 Loading Architecture",
         note: "Main workflow diagram covering external stages, IAM trust integration, and Snowpipe.",
       },
       {
-        src: "/images/snow_2.jpg",
+        src: "/img/snow_2.jpg",
         caption: "Pipeline Execution & Snowpipe Auto-Ingest Flow",
         note: "Supporting visual showing S3 event notifications feeding SQS and Snowpipe.",
       },
